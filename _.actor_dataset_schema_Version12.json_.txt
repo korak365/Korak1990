@@ -1,0 +1,74 @@
+{
+    "actorSpecification": 1,
+    "fields": {
+        "url": {
+            "type": "string",
+            "title": "URL"
+        },
+        "statusCode": {
+            "type": "integer",
+            "title": "HTTP Status Code"
+        },
+        "isBroken": {
+            "type": "boolean",
+            "title": "Is Broken Link"
+        },
+        "missingTitle": {
+            "type": "boolean",
+            "title": "Missing Title Tag"
+        },
+        "missingMetaDescription": {
+            "type": "boolean",
+            "title": "Missing Meta Description"
+        },
+        "hasAltAttributes": {
+            "type": "boolean",
+            "title": "Has Alt Attributes for Images"
+        },
+        "internalLinks": {
+            "type": "integer",
+            "title": "Count of Internal Links"
+        },
+        "externalLinks": {
+            "type": "integer",
+            "title": "Count of External Links"
+        }
+    },
+    "views": {
+        "overview": {
+            "title": "Broken Links & SEO Audit",
+            "transformation": {
+                "fields": ["url", "statusCode", "isBroken", "missingTitle", "missingMetaDescription", "hasAltAttributes"]
+            },
+            "display": {
+                "component": "table",
+                "properties": {
+                    "url": {
+                        "label": "URL",
+                        "format": "link"
+                    },
+                    "statusCode": {
+                        "label": "HTTP Status",
+                        "format": "number"
+                    },
+                    "isBroken": {
+                        "label": "Broken Link",
+                        "format": "boolean"
+                    },
+                    "missingTitle": {
+                        "label": "Missing Title",
+                        "format": "boolean"
+                    },
+                    "missingMetaDescription": {
+                        "label": "Missing Meta Description",
+                        "format": "boolean"
+                    },
+                    "hasAltAttributes": {
+                        "label": "Has Alt Attributes",
+                        "format": "boolean"
+                    }
+                }
+            }
+        }
+    }
+}

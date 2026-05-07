@@ -1,0 +1,36 @@
+{
+    "title": "Input Schema for Broken Link & SEO Auditor",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+        "startUrls": {
+            "title": "Start URLs",
+            "type": "array",
+            "description": "List of starting URLs for the website(s) to audit.",
+            "editor": "requestListSources",
+            "prefill": [
+                {
+                    "url": "https://example.com"
+                }
+            ]
+        },
+        "maxConcurrency": {
+            "title": "Maximum Concurrency",
+            "type": "integer",
+            "description": "Maximum number of concurrent requests.",
+            "default": 10
+        },
+        "maxCrawlDepth": {
+            "title": "Maximum Crawl Depth",
+            "type": "integer",
+            "description": "The maximum depth to crawl for internal links.",
+            "default": 5
+        },
+        "maxRequestsPerCrawl": {
+            "title": "Maximum Pages to Scrape",
+            "type": "integer",
+            "description": "Total maximum number of pages to scrape during the crawl.",
+            "default": 1000
+        }
+    }
+}

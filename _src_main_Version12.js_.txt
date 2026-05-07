@@ -1,0 +1,80 @@
+// Import required modules
+import { Actor } from 'apify';
+import { CheerioCrawler, Dataset } from 'crawlee';
+
+await Actor.init();
+
+const {
+    startUrls = [],
+    maxConcurrency = 10,
+    maxCrawlDepth = 5,
+    maxRequestsPerCrawl = 1000,
+} = (await Actor.getInput()) || {};
+
+const proxyConfiguration = await Actor.createProxyConfiguration({
+    // You can specify proxy settings if needed
+});
+
+// Define the crawler
+const crawler = new CheerioCrawler({
+    proxyConfiguration,
+    maxConcurrency,
+    maxRequestRetries: 2,
+    maxRequestsPerCrawl,
+    async requestHandler({ request, response, $ }) {
+        const url = request.loadedUrl;
+
+        // Check HTTP status
+        const statusCode = response.statusCode;
+        const isBroken = statusCode === 404 || statusCode >= 400;
+
+        // Extract SEO metadata
+        const title = $('title').text().trim();
+        const metaDescription = $('meta[name="description"]').attr('content') || '';
+        const missingTitle = !title;
+        const missingMetaDescription = !metaDescription;
+
+        // Check for alt attributes in <img> tags
+        const images = $('img');
+        const hasAltAttributes = images.toArray().every((img) => !!$(img).attr('alt'));
+
+        // Count internal and external links
+        const links = $('a');
+        let internalLinks = 0;
+        let externalLinks = 0;
+
+        links.each((_, element) => {
+            const href = $(element).attr('href');
+            if (href && href.startsWith('/')) {
+                internalLinks++;
+            } else if (href && (href.startsWith('http') || href.startsWith('https'))) {
+                externalLinks++;
+            }
+        });
+
+        // Save data to the dataset
+        await Dataset.pushData({
+            url,
+            statusCode,
+            isBroken,
+            missingTitle,
+            missingMetaDescription,
+            hasAltAttributes,
+            internalLinks,
+            externalLinks,
+        });
+    },
+    failedRequestHandler({ request }) {
+        console.log(`Failed to process ${request.loadedUrl}`);
+    },
+});
+
+// Start URL list
+startUrls.forEach((url) => {
+    crawler.addRequests([{ url }]);
+});
+
+// Run the crawler
+await crawler.run();
+
+await Actor.exit();

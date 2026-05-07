@@ -1,0 +1,17 @@
+{
+    "actorSpecification": 1,
+    "name": "broken-link-seo-auditor",
+    "title": "Broken Link & SEO Auditor",
+    "description": "Scrapes websites to identify broken links (404 errors) and missing SEO metadata like title tags and meta descriptions across large domains.",
+    "version": "0.0",
+    "meta": {
+        "templateId": "ai-generated-actor",
+        "generatedBy": "copilot-2026"
+    },
+    "input": "./input_schema.json",
+    "output": "./output_schema.json",
+    "storages": {
+        "dataset": "./dataset_schema.json"
+    },
+    "dockerfile": "../Dockerfile"
+}

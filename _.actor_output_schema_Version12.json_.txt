@@ -1,0 +1,11 @@
+{
+    "actorOutputSchemaVersion": 1,
+    "title": "Output Schema for Broken Link & SEO Auditor",
+    "properties": {
+        "overview": {
+            "type": "string",
+            "title": "Audit Overview",
+            "template": "{{links.apiDefaultDatasetUrl}}/items?view=overview"
+        }
+    }
+}
